@@ -495,6 +495,9 @@
         background:var(--pass-soft);color:var(--pass);
         border-color:color-mix(in srgb,var(--pass) 35%,transparent);
       }
+      a.pw-status.pass{text-decoration:none;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+      a.pw-status.pass:hover{text-decoration:underline;text-underline-offset:2px;border-color:color-mix(in srgb,var(--pass) 65%,transparent)}
+      a.pw-status.pass:focus-visible{outline:2px solid var(--pass);outline-offset:3px;text-decoration:underline;text-underline-offset:2px}
       /* descriptions share one measure, widened so each line runs
          a little longer and takes up more of the column before
          wrapping, while still stopping short of the full column
@@ -999,7 +1002,7 @@
 
             <article class="pw-item">
               <h3><a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" rel="noopener">AWS Certified Cloud Practitioner<span class="pw-ext" aria-hidden="true">&#8599;</span></a></h3>
-              <span class="pw-status pass">Pass</span>
+              <a class="pw-status pass" href="https://cp.certmetrics.com/amazon/en/public/verify/credential/73001fb43acb4d4896b6fab5db58f060" target="_blank" rel="noopener" aria-label="Pass — view AWS Certified Cloud Practitioner credential" title="View credential">Pass</a>
               <p class="pw-desc">AWS cloud fundamentals, core services, security, and pricing.</p>
             </article>
 
