@@ -486,12 +486,13 @@
         background:var(--pass-soft);color:var(--pass);
         border-color:color-mix(in srgb,var(--pass) 35%,transparent);
       }
-      /* descriptions share one measure, about the width of the
-         original one-line PlayMatch description, so no line runs
-         further right than that; longer text wraps to more lines.
+      /* descriptions share one measure, widened so each line runs
+         a little longer and takes up more of the column before
+         wrapping, while still stopping short of the full column
+         width so no line runs to the far right edge.
          On phones the available width is narrower, so the text
          simply uses the full width as before. */
-      .pw-desc{grid-column:1/-1;margin:0;color:var(--ink-2);font-size:15px;line-height:1.6;max-width:465px}
+      .pw-desc{grid-column:1/-1;margin:0;color:var(--ink-2);font-size:15px;line-height:1.6;max-width:580px}
       .pw-link{
         grid-column:1/-1;justify-self:start;
         display:inline-flex;align-items:center;gap:8px;
@@ -950,7 +951,7 @@
             <article class="pw-item">
               <h3>PlayMatch</h3>
               <span class="pw-status live">Live</span>
-              <p class="pw-desc">A multi-sport pickup sports app for finding courts, joining pickup games, and chatting with the group.</p>
+              <p class="pw-desc">A pickup sports app for finding courts, joining games for multiple kinds of sports, finding people to play, and setting up teams to be ready to play before you leave the house.</p>
               <a class="pw-link" href="https://apps.apple.com/us/app/play-match/id6836152488" target="_blank" rel="noopener" aria-label="Download PlayMatch on the Apple App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Apple App Store</a>
             </article>
 
@@ -1137,7 +1138,7 @@
           systems: '<p>Systems and cloud is where I spend most of my time now:</p>' +
                '<div class="skill-pills"><span>AWS</span><span>Transit Gateway</span><span>VPC Route Server</span><span>Policy-Based Routing</span><span>Cloud Networking</span><span>Cloud Computing</span><span>Cloud Infrastructure</span><span>Distributed Systems</span><span>Lambda</span><span>API Gateway</span><span>Aurora Postgres</span><span>S3</span><span>CloudFront</span><span>Cognito</span><span>Chaos Engineering</span><span>Monitoring Dashboards</span><span>Automated Validation Workflows</span></div>' +
                '<p>Alongside that: Incident Management, Operations, Risk Analysis, Agile / Scrum, Cross-Functional Leadership, and Mathematical Reasoning. Certifications and earlier training: AWS Certified Cloud Practitioner, laboratory / electrical research, and 3D printing.</p>',
-          projects: '<p>I have a big passion for building and trying to create day to day solutions. Check out my <a href="https://github.com/rjmallik" target="_blank" rel="noopener">GitHub</a>!</p>'
+          projects: '<p>I have a big passion for building, learning, and trying to create day to day solutions. Check out my <a href="https://github.com/rjmallik" target="_blank" rel="noopener">GitHub</a> and <a href="#personal-work" data-page-link="personal">My Personal Work section</a>!</p>'
         };
 
         function addUserBubble(text){
@@ -1261,6 +1262,15 @@
             if(target === "home" && !pages.home.hidden){ reloadHome(); return; }
             showPage(target, true);
           });
+        });
+        /* in-chat link to the Personal Work tab (in the personal
+           projects answer): same page switch as the top bar, so it
+           works in place without relying on a hash change alone */
+        body.addEventListener("click", function(ev){
+          var link = ev.target.closest ? ev.target.closest("a[data-page-link]") : null;
+          if(!link) return;
+          ev.preventDefault();
+          showPage(link.getAttribute("data-page-link"), true);
         });
         window.addEventListener("hashchange", function(){ showPage(pageFromHash(), false); });
         window.addEventListener("popstate", function(){ showPage(pageFromHash(), false); });
