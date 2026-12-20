@@ -509,6 +509,38 @@
       .pw-link svg{width:16px;height:16px;flex:none;fill:currentColor}
       .pw-link:hover{border-color:var(--accent)}
       .pw-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+      /* unfinished work is not named yet: each section ends with
+         one whole dashed block that simply says "In Progress" —
+         under Personal Projects it is tall enough to fill the
+         space the two named rows took, under Professional
+         Certifications it fills the one named row's space */
+      .pw-progress-stack{display:grid;gap:14px;padding:18px 2px 2px}
+      .pw-progress{
+        min-height:124px;
+        display:flex;align-items:center;justify-content:center;
+        padding:24px;text-align:center;
+        border:1.5px dashed color-mix(in srgb,var(--ink-3) 55%,transparent);
+        border-radius:14px;
+        background:
+          repeating-linear-gradient(-45deg,transparent 0 14px,color-mix(in srgb,var(--line) 45%,transparent) 14px 15px),
+          var(--surface-2);
+        color:var(--ink-2);
+        font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:700;
+        letter-spacing:.16em;text-transform:uppercase;
+      }
+      /* the Personal Projects block spans both removed rows:
+         two block heights plus the gap that sat between them */
+      .pw-progress.tall{min-height:calc(124px * 2 + 14px)}
+      .pw-progress span{display:inline-flex;align-items:center;gap:12px}
+      .pw-progress span::before{
+        content:"";width:8px;height:8px;border-radius:50%;
+        background:var(--accent);flex:none;
+      }
+      @media (max-width:560px){
+        .pw-progress-stack{gap:12px;padding:16px 0 0}
+        .pw-progress{min-height:108px;font-size:14px}
+        .pw-progress.tall{min-height:calc(108px * 2 + 12px)}
+      }
       @media (max-width:560px){
         .pw-section{margin-top:42px}
         .pw-section .sec-label{font-size:24px}
@@ -955,17 +987,9 @@
               <a class="pw-link" href="https://apps.apple.com/us/app/play-match/id6836152488" target="_blank" rel="noopener" aria-label="Download PlayMatch on the Apple App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Apple App Store</a>
             </article>
 
-            <article class="pw-item">
-              <h3>Your Feed</h3>
-              <span class="pw-status">In progress</span>
-              <p class="pw-desc">A social app with a per-user feed from real activity and progress across games and media, starting with Steam and movies.</p>
-            </article>
-
-            <article class="pw-item">
-              <h3>Caregiver Connector</h3>
-              <span class="pw-status">In progress</span>
-              <p class="pw-desc">A coordination app for patients and family care circles and professionals for coordination, signups, tasks, reminders, check-ins, and escalation.</p>
-            </article>
+            <div class="pw-progress-stack">
+              <div class="pw-progress tall" role="img" aria-label="More personal projects in progress"><span>In Progress</span></div>
+            </div>
 
           </div>
         </div>
@@ -980,11 +1004,9 @@
               <p class="pw-desc">AWS cloud fundamentals, core services, security, and pricing.</p>
             </article>
 
-            <article class="pw-item">
-              <h3><a href="https://aws.amazon.com/certification/certified-solutions-architect-associate" target="_blank" rel="noopener">AWS Certified Solutions Architect - Associate (SAA-C03)<span class="pw-ext" aria-hidden="true">&#8599;</span></a></h3>
-              <span class="pw-status">In progress</span>
-              <p class="pw-desc">Designing secure, resilient, cost-optimized AWS architectures.</p>
-            </article>
+            <div class="pw-progress-stack">
+              <div class="pw-progress" role="img" aria-label="More professional certifications in progress"><span>In Progress</span></div>
+            </div>
 
           </div>
         </div>
