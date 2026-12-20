@@ -268,7 +268,7 @@
          blended between, with every dot sitting on it. */
       .htimeline{position:relative;margin:10px 0 10px}
       .tl-track{
-        --tl-top:236px;
+        --tl-top:246px;
         /* distance from the track's right edge back to the LAST stop's
            dot centre. The spine used to run the full track width, so
            on a phone — where each stop is a fixed 196px column (300px
@@ -279,12 +279,14 @@
            that dot (15px wide, so its right edge is 7.5px past its
            centre):
            - the spine line runs UNDER the dot and straight out the
-             other side to the arrowhead, ending 18px past the dot
-             centre (right: tail - 18px) — 2px INSIDE the arrowhead,
+             other side to the arrowhead, ending 31px past the dot
+             centre (right: tail - 31px) — 2px INSIDE the arrowhead,
              so line and head overlap and can never open up a gap at
              any zoom, pixel ratio, or phone width;
-           - the 11px arrowhead sits with its base 16px past the dot
-             centre and its tip 27px past it, welded onto the line.
+           - the 11px arrowhead sits with its base 29px past the dot
+             centre and its tip 40px past it, welded onto the line.
+             That leaves ~21px of clear line between the dot's edge
+             and the arrowhead, so the head no longer crowds the dot.
            One connected orange cap — line, dot, line, arrowhead —
            not a long empty run, and not a detached floating
            triangle either. --tl-tail is re-set below
@@ -300,7 +302,7 @@
         display:flex;gap:10px;align-items:flex-start;
       }
       .tl-track::before{
-        content:"";position:absolute;left:4px;right:calc(var(--tl-tail) - 18px);top:calc(var(--tl-top) + 7px);height:2px;border-radius:2px;
+        content:"";position:absolute;left:4px;right:calc(var(--tl-tail) - 31px);top:calc(var(--tl-top) + 7px);height:2px;border-radius:2px;
         /* orange only in short FIXED lengths at the two ends, grey
            in between. The end blends used to be percentages (16% /
            84%) of the whole line, so on a phone — where the track is
@@ -310,10 +312,10 @@
            far too long, only on phone. Fixed pixel stops keep the
            orange shaft short (~48px into the last dot) at every
            width, phone and desktop alike. */
-        background:linear-gradient(to right,var(--accent),var(--line) 72px,var(--line) calc(100% - 48px),var(--accent) calc(100% - 20px));
+        background:linear-gradient(to right,var(--accent),var(--line) 72px,var(--line) calc(100% - 61px),var(--accent) calc(100% - 33px));
       }
       .tl-track::after{
-        content:"";position:absolute;right:calc(var(--tl-tail) - 27px);top:calc(var(--tl-top) + 3px);
+        content:"";position:absolute;right:calc(var(--tl-tail) - 40px);top:calc(var(--tl-top) + 3px);
         border-left:11px solid var(--accent);border-top:5px solid transparent;border-bottom:5px solid transparent;
       }
       /* desktop: the last stop's column grows when its own card is
@@ -347,7 +349,7 @@
       .t-item.degree{position:relative;z-index:2}
       .t-item.degree:has(.t-card:hover),.t-item.degree:has(.t-card:focus-visible),.t-item.degree:has(.t-card.expanded){flex:1.18 1 0;z-index:30}
       .t-item.degree .t-card{
-        position:absolute;left:0;bottom:calc(100% + 52px);z-index:40;
+        position:absolute;left:0;bottom:calc(100% + 62px);z-index:40;
         width:340px;max-width:none;cursor:pointer;
         box-shadow:0 2px 4px rgba(20,20,18,.06),0 24px 48px -12px rgba(20,20,18,.28);
         transition:border-color .2s ease,width .45s cubic-bezier(.22,.8,.3,1);
@@ -357,8 +359,8 @@
       /* simple arrow from the degree card down to its dot: a short
          stem centred on the dot with a small triangle head */
       .degree-arrow{
-        position:absolute;left:50%;top:-52px;transform:translateX(-50%);
-        width:2px;height:44px;background:var(--accent);z-index:41;pointer-events:none;
+        position:absolute;left:50%;top:-62px;transform:translateX(-50%);
+        width:2px;height:50px;background:var(--accent);z-index:41;pointer-events:none;
       }
       .degree-arrow::after{
         content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);
@@ -374,14 +376,15 @@
          context to its dot. A short accent stem centred on the dot,
          with a small triangle head at its top touching the dot. */
       /* sized for parity with the degree arrow: the stem spans the
-         full 40px row gap between the dot row and the card — the
-         triangle tip stops ~2.5px below the dot's bottom edge and
+         50px row gap between the dot row and the card — the
+         triangle tip stops ~6.5px below the dot's bottom edge and
          the stem ends flush at the card's top edge, the same two
          distances the degree arrow keeps from its dot and its card,
-         so every arrow on the timeline sits symmetrically */
+         so every arrow on the timeline has the same breathing room
+         and sits symmetrically */
       .t-arrow{
-        position:absolute;left:50%;top:24px;transform:translateX(-50%);
-        width:2px;height:32px;background:var(--accent);z-index:0;pointer-events:none;
+        position:absolute;left:50%;top:28px;transform:translateX(-50%);
+        width:2px;height:38px;background:var(--accent);z-index:0;pointer-events:none;
       }
       .t-arrow::after{
         content:"";position:absolute;left:50%;bottom:100%;transform:translateX(-50%);
@@ -406,7 +409,7 @@
          card and spine pointing up to the dot, so the item's grid
          collapses to just dot + content and the row gap leaves room
          for that arrow. */
-      .t-item.exp{grid-template-rows:16px 1fr;grid-template-areas:"dot" "content";row-gap:40px}
+      .t-item.exp{grid-template-rows:16px 1fr;grid-template-areas:"dot" "content";row-gap:50px}
       .t-date-top{
         position:absolute;left:50%;top:-10px;transform:translate(-50%,-100%);
         width:max-content;max-width:132px;text-align:center;z-index:2;
@@ -451,6 +454,10 @@
          per item, divided by hairlines, with a small mono status
          pill on the right of each title. */
       .pw-section{margin:54px 0 0}
+      /* section labels read as clear headings above each list:
+         same mono uppercase letter-spaced style and colour as
+         .sec-label, just noticeably larger on this page only */
+      .pw-section .sec-label{font-size:17px;margin-bottom:18px}
       /* the two blocks read as clearly separate sections, with a
          generous gap before the footer like the other pages */
       .pw-section + .pw-section{margin-top:96px}
@@ -499,6 +506,7 @@
       .pw-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
       @media (max-width:560px){
         .pw-section{margin-top:42px}
+        .pw-section .sec-label{font-size:15px}
         .pw-section + .pw-section{margin-top:72px}
         #page-personal{padding-bottom:72px}
         .pw-item{padding:23px 0;gap:9px 12px}
@@ -592,9 +600,9 @@
         .t-item.milestone .t-marker::after{top:16px}
         .t-item:first-child .t-marker::after{background:linear-gradient(to bottom,var(--accent),var(--line) 72px)}
         .tl-track > .t-item:nth-child(8) .t-marker::after{background:linear-gradient(to bottom,var(--line) calc(100% - 48px),var(--accent))}
-        .t-item:last-child .t-marker::after{bottom:auto;height:22px;background:var(--accent)}
+        .t-item:last-child .t-marker::after{bottom:auto;height:30px;background:var(--accent)}
         .t-item:last-child .t-marker::before{
-          content:"";position:absolute;left:50%;transform:translateX(-50%);top:41px;z-index:0;
+          content:"";position:absolute;left:50%;transform:translateX(-50%);top:49px;z-index:0;
           border-left:5px solid transparent;border-right:5px solid transparent;border-top:9px solid var(--accent);
         }
         /* the up-arrows were connectors for the horizontal layout
