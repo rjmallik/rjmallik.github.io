@@ -26,6 +26,8 @@
         --accent:#e8590c;
         --on-accent:#ffffff;
         --accent-soft:#fdeee3;
+        --pass:#1a7f37;
+        --pass-soft:#e6f4ea;
         --pill-bg:#ffffff;
         --pill-line:#d8d5cd;
         --chat-bg:#f5f4ef;
@@ -48,6 +50,8 @@
         --accent:#ff922b;
         --on-accent:#1a1206;
         --accent-soft:#2b1c10;
+        --pass:#6fce7a;
+        --pass-soft:#14261a;
         --pill-bg:#1c1c1c;
         --pill-line:#333331;
         --chat-bg:#131313;
@@ -59,7 +63,7 @@
         html:not([data-theme="light"]){
           --bg:#101010;--surface:#171717;--surface-2:#1e1e1e;--ink:#f2f1ed;--ink-2:#b3b0a8;--ink-3:#7d7a73;
           --line:#2a2a2a;--bubble-user:#262626;--bubble-user-ink:#f2f1ed;--bubble-ai:#f2f1ed;--bubble-ai-ink:#141412;
-          --accent:#ff922b;--on-accent:#1a1206;--accent-soft:#2b1c10;--pill-bg:#1c1c1c;--pill-line:#333331;
+          --accent:#ff922b;--on-accent:#1a1206;--accent-soft:#2b1c10;--pass:#6fce7a;--pass-soft:#14261a;--pill-bg:#1c1c1c;--pill-line:#333331;
           --chat-bg:#131313;--chat-head-bg:#0f0f0f;
           --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 32px -12px rgba(0,0,0,.5);color-scheme:dark;
         }
@@ -108,13 +112,24 @@
       .brand:hover{color:var(--accent)}
       .brand:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       .brand b{color:var(--ink);font-weight:700}
-      nav.main{display:flex;gap:4px;justify-self:end}
+      /* Equal visual separation between the three tabs, whichever
+         is active. An inactive tab's side padding is invisible, so
+         with a plain flex gap the space next to the active pill
+         (pill edge to the next label) looked smaller than the space
+         between two inactive labels (label to label, padding on
+         both sides). Cancelling each inactive tab's side padding
+         with an equal negative margin makes the flex gap itself the
+         exact visual separation on both sides, in every active
+         state; the active tab keeps its padding inside the pill.
+         The gap is set to the old label-to-label distance, so the
+         nav's total width is unchanged. */
+      nav.main{display:flex;gap:24px;justify-self:end}
       nav.main a{
         font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:700;text-decoration:none;color:var(--ink-2);
-        padding:6px 10px;border-radius:8px;
+        padding:6px 10px;border-radius:8px;margin-inline:-10px;
       }
       nav.main a:hover{color:var(--ink);background:var(--surface-2)}
-      nav.main a.active{color:var(--ink);background:var(--surface-2);box-shadow:inset 0 -2px 0 var(--accent)}
+      nav.main a.active{color:var(--ink);background:var(--surface-2);box-shadow:inset 0 -2px 0 var(--accent);margin-inline:0}
 
       .wrap{max-width:760px;margin:0 auto;padding:0 22px}
       .wrap-wide{max-width:1160px}
@@ -430,6 +445,67 @@
       .t-details li b,.t-details p b,.t-details li strong,.t-details p strong{color:var(--ink);font-weight:700}
       .exp-note{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-3);margin:18px 0 0}
 
+      /* ---------- personal work page ----------
+         Same theme and type as the rest of the site, kept simple:
+         two plain lists (projects, then certifications), one row
+         per item, divided by hairlines, with a small mono status
+         pill on the right of each title. */
+      .pw-section{margin:54px 0 0}
+      /* the two blocks read as clearly separate sections, with a
+         generous gap before the footer like the other pages */
+      .pw-section + .pw-section{margin-top:96px}
+      #page-personal{padding-bottom:96px}
+      .pw-list{border-top:1px solid var(--line)}
+      .pw-item{
+        display:grid;grid-template-columns:1fr auto;gap:10px 18px;align-items:start;
+        padding:27px 2px;border-bottom:1px solid var(--line);
+      }
+      .pw-item h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+      .pw-item h3 a{color:var(--accent);text-decoration:none;text-underline-offset:3px}
+      .pw-item h3 a:hover{text-decoration:underline}
+      .pw-item h3 a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px;text-decoration:underline}
+      .pw-item h3 a .pw-ext{font-size:.72em;font-weight:700;margin-left:5px;vertical-align:.28em}
+      .pw-status{
+        font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.06em;
+        text-transform:uppercase;white-space:nowrap;
+        padding:4px 10px;border-radius:999px;border:1px solid var(--line);
+        background:var(--surface-2);color:var(--ink-2);margin-top:3px;
+      }
+      .pw-status.live{
+        background:var(--accent-soft);color:var(--accent);
+        border-color:color-mix(in srgb,var(--accent) 30%,transparent);
+      }
+      .pw-status.pass{
+        background:var(--pass-soft);color:var(--pass);
+        border-color:color-mix(in srgb,var(--pass) 35%,transparent);
+      }
+      /* descriptions share one measure, about the width of the
+         original one-line PlayMatch description, so no line runs
+         further right than that; longer text wraps to more lines.
+         On phones the available width is narrower, so the text
+         simply uses the full width as before. */
+      .pw-desc{grid-column:1/-1;margin:0;color:var(--ink-2);font-size:15px;line-height:1.6;max-width:465px}
+      .pw-link{
+        grid-column:1/-1;justify-self:start;
+        display:inline-flex;align-items:center;gap:8px;
+        font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:700;
+        color:var(--accent);text-decoration:none;
+        background:var(--accent-soft);
+        border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
+        border-radius:999px;padding:8px 15px;margin-top:6px;
+      }
+      .pw-link svg{width:16px;height:16px;flex:none;fill:currentColor}
+      .pw-link:hover{border-color:var(--accent)}
+      .pw-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+      @media (max-width:560px){
+        .pw-section{margin-top:42px}
+        .pw-section + .pw-section{margin-top:72px}
+        #page-personal{padding-bottom:72px}
+        .pw-item{padding:23px 0;gap:9px 12px}
+        .pw-item h3{font-size:18px}
+        .pw-desc{font-size:14.5px}
+      }
+
       /* footer sits in its own subsection, cut off from the content above by a divider line.
          The footer itself is full-bleed (outside .wrap) so its top border stretches
          edge-to-edge across the whole viewport on any screen size; only the
@@ -466,42 +542,49 @@
       }
 
       @media (max-width:980px){
-        /* PHONE: the timeline stacks VERTICALLY around a central
-           spine. Same timeline, same stops in the same order, same
-           dates / times, same labels, same card text — only the
-           layout direction changes. The track becomes a 3-column
-           grid (left column / spine / right column):
-           - the DEGREE card sits on the LEFT of the spine, like the
-             desktop overlay, and stretches down alongside the stops
-             it runs underneath — Think Academy, the researcher
-             stop, and the internship — ending past the internship;
-           - every other card sits on the RIGHT of the spine;
-           - the milestone stops (no card) split across the spine:
-             year on the LEFT, right-aligned against it, event
-             label on the RIGHT;
-           - every experience date sits just above its own card
-             on the RIGHT, so they all match — for the three stops
-             the degree card passes alongside that also keeps the
-             degree card and the dates from colliding; only the
-             degree date stays on the LEFT, above its left card.
-           Nothing scrolls sideways, and the spine is drawn per stop
-           (a segment under each dot, see .t-marker::after below),
-           so it always ends at the last dot, with only the same
-           short end cap — a stub of line plus the arrowhead, now
-           pointing down — past the SDE 1 dot. */
+        /* PHONE: the timeline stacks VERTICALLY. Same timeline, same
+           9 stops in the same order, same dates / times, same labels,
+           same card text as desktop — only the layout direction
+           changes. The spine runs top to bottom down the left side,
+           each stop's date sits just above its card, and every card
+           (the degree card included, in flow like the others) takes
+           the full width next to the spine. Nothing scrolls sideways,
+           and the spine is drawn per stop (a segment under each dot,
+           see .t-marker::after below), so it always ends at the last
+           dot, with only the same short end cap — a stub of line plus
+           the arrowhead, now pointing down — past the SDE 1 dot. */
         .htimeline{overflow:visible;padding-bottom:0;margin-top:22px}
         .tl-track{
-          display:grid;grid-template-columns:1fr 22px 1.3fr;column-gap:8px;row-gap:26px;
+          display:flex;flex-direction:column;gap:26px;
           width:auto;min-width:0;padding-top:4px;padding-left:0;
           --tl-tail:0;
         }
         /* the horizontal spine + arrowhead belong to the row layout */
         .tl-track::before,.tl-track::after{display:none}
+        /* every stop is one row of the stack: dot on the spine at the
+           left, date above, card (or milestone label) below it,
+           full width. No stop grows sideways or stretches past
+           another stop. */
+        .t-item,
+        .t-item.milestone,
+        .t-item.exp,
+        .t-item:has(.t-card:hover),.t-item:has(.t-card:focus-visible),.t-item:has(.t-card.expanded),
+        .t-item.degree:has(.t-card:hover),.t-item.degree:has(.t-card:focus-visible),.t-item.degree:has(.t-card.expanded){
+          flex:none;display:grid;grid-template-columns:22px 1fr;column-gap:14px;row-gap:6px;
+          grid-template-rows:auto auto;grid-template-areas:"dot date" "dot content";
+        }
         /* vertical spine segment for each stop, drawn under its
            dot: runs from the dot down through the stop's row and
            the gap to the next stop's dot (which covers the join).
            The last stop gets only the short orange end cap instead
            of a full segment, finished with a downward arrowhead. */
+        .t-marker{
+          grid-area:dot;position:relative;left:auto;top:auto;z-index:1;
+          justify-self:center;align-self:stretch;
+          width:15px;height:auto;display:flex;justify-content:center;align-items:flex-start;
+        }
+        .t-marker i{position:relative;z-index:1;margin-top:3px}
+        .t-item.milestone .t-marker i{margin-top:5px}
         .t-marker::after{
           content:"";position:absolute;left:50%;transform:translateX(-50%);top:21px;bottom:-27px;
           width:2px;border-radius:2px;background:var(--line);z-index:0;
@@ -514,88 +597,29 @@
           content:"";position:absolute;left:50%;transform:translateX(-50%);top:41px;z-index:0;
           border-left:5px solid transparent;border-right:5px solid transparent;border-top:9px solid var(--accent);
         }
-        /* every stop dissolves into the track grid (display:
-           contents) so its date, dot, and card can be placed in
-           the left column, the spine column, and the right column
-           independently, one stop per grid row, in the original
-           order; the degree card is placed separately below and
-           spans several rows */
-        .t-item{display:contents}
-        .tl-track > .t-item:nth-child(1) > *{grid-row:1}
-        .tl-track > .t-item:nth-child(2) > *{grid-row:2}
-        .tl-track > .t-item:nth-child(3) > *{grid-row:3}
-        .tl-track > .t-item:nth-child(4) > *{grid-row:4}
-        .tl-track > .t-item:nth-child(5) > *{grid-row:5}
-        .tl-track > .t-item:nth-child(6) > *{grid-row:6}
-        .tl-track > .t-item:nth-child(7) > *{grid-row:7}
-        .tl-track > .t-item:nth-child(8) > *{grid-row:8}
-        .tl-track > .t-item:nth-child(9) > *{grid-row:9}
-        /* dot pinned on the central spine, stretched the height of
-           its row so its spine segment (above) can run to the
-           next dot */
-        .t-marker{
-          grid-area:auto;position:relative;left:auto;top:auto;z-index:1;
-          grid-column:2;justify-self:center;align-self:stretch;
-          width:15px;height:auto;display:flex;justify-content:center;align-items:flex-start;
-        }
-        .t-marker i{position:relative;z-index:1;margin-top:3px}
-        .t-item.milestone .t-marker i{margin-top:5px}
         /* the up-arrows were connectors for the horizontal layout
            (card below the spine, arrow up to the dot); in the stack
            the card sits right under its date, so they are dropped */
         .t-arrow,.degree-arrow{display:none}
         /* dates, times, and labels come off their absolute perch
-           above the horizontal spine: for the milestones (the
-           stops with no card to expand) the year sits in the LEFT
-           column, right-aligned against the spine, and the event
-           label sits in the RIGHT column, left-aligned — date on
-           the left, event on the right. The degree date stays in
-           the left column above its left-side card; the experience
-           dates sit above their own cards on the right (below). */
+           above the horizontal spine: every date sits in the stack,
+           left-aligned just above its own card or label, so all
+           9 stops read the same way with no overlaps */
+        .t-date,.t-date-top{
+          position:static;transform:none;width:auto;max-width:none;left:auto;
+          grid-area:date;text-align:left;align-self:start;margin:0;
+        }
         .t-top-label{
           position:static;transform:none;width:auto;max-width:none;
-          text-align:left;grid-column:3;align-self:start;margin:0;
+          text-align:left;grid-area:content;align-self:start;margin:0;
         }
-        .t-date{grid-area:auto;grid-column:1;text-align:right;align-self:start;margin:0}
-        .t-item.milestone .t-date{align-self:start}
-        .t-date-top{
-          position:static;transform:none;width:auto;max-width:none;left:auto;
-          grid-column:1;text-align:right;align-self:start;margin:0;
-        }
-        /* every experience stop keeps its date just above its
-           own card on the RIGHT, so all the experience dates
-           match: for Think Academy, the researcher stop, and the
-           internship that is also what keeps them clear of the
-           stretched degree card on the left, and the full-time
-           SDE 1 stop follows the same pattern instead of leaving
-           its date alone in the left column */
-        .tl-track > .t-item:nth-child(6) .t-date-top,
-        .tl-track > .t-item:nth-child(7) .t-date-top,
-        .tl-track > .t-item:nth-child(8) .t-date-top,
-        .tl-track > .t-item:nth-child(9) .t-date-top{grid-column:3;text-align:left}
-        /* cards on the RIGHT of the spine; for the stops above,
-           the card drops enough to clear its date line(s) — the
-           two-line dates (Think Academy, SDE 1) drop further than
-           the one-line dates (researcher, intern) */
-        .t-content{grid-area:auto;grid-column:3;width:100%;min-width:0;align-self:start}
-        .tl-track > .t-item:nth-child(6) .t-content,
-        .tl-track > .t-item:nth-child(9) .t-content{margin-top:38px}
-        .tl-track > .t-item:nth-child(7) .t-content,
-        .tl-track > .t-item:nth-child(8) .t-content{margin-top:23px}
-        /* the degree card sits on the LEFT of the spine, under
-           its own date, and stretches down across the rows of the
-           stops it runs underneath — its own row plus Think
-           Academy, the researcher stop, and the internship — so
-           it ends past the internship, the vertical version of
-           the desktop card stretching wide to the right. It
-           stretches further on its own if one of those stops is
-           expanded, and never widens sideways on expand */
-        .t-item.degree .t-content{
-          grid-column:1;grid-row:5 / span 4;align-self:stretch;margin-top:42px;
-        }
+        /* cards full width in the flow, the degree card included:
+           no overlay above the spine, no sideways stretch on
+           expand, no spanning past the stops below it */
+        .t-content{grid-area:content;width:100%;min-width:0;align-self:start}
         .t-item.degree .t-card,
         .t-item.degree .t-card:hover,.t-item.degree .t-card:focus-visible,.t-item.degree .t-card.expanded{
-          position:static;width:100%;max-width:none;height:100%;
+          position:static;width:100%;max-width:none;height:auto;
         }
         .t-item.degree .t-card h3{white-space:normal}
         .t-card{padding:14px 16px;width:100%}
@@ -609,7 +633,17 @@
         .exp-hero{padding-top:40px}
         .msg{max-width:94%}
         .msg-row{max-width:98%}
-        nav.main a{padding:6px 7px;font-size:12.5px}
+        /* three tabs now share the phone top bar with the theme
+           toggle (the brand is already hidden here): slightly
+           tighter nav type and the toggle's text label drops,
+           leaving its icon, so all three tabs fit on one line */
+        /* same equal-separation rule as desktop, at phone sizes:
+           gap = old label-to-label distance (2px gap + 6px padding
+           each side), inactive padding cancelled by margin */
+        nav.main{gap:14px}
+        nav.main a{padding:6px 6px;font-size:12px;margin-inline:-6px}
+        nav.main a.active{margin-inline:0}
+        .theme-btn #themeLabel{display:none}
       }
       @media (prefers-reduced-motion:reduce){
         html{scroll-behavior:auto}
@@ -671,8 +705,9 @@
       @media (max-width:400px){
         .topbar{gap:8px}
         .theme-btn{font-size:11px;padding:6px 9px 6px 7px}
-        nav.main{gap:2px}
-        nav.main a{font-size:11.5px;padding-left:5px;padding-right:5px}
+        nav.main{gap:9px}
+        nav.main a{font-size:10.5px;padding-left:4px;padding-right:4px;margin-inline:-4px}
+        nav.main a.active{margin-inline:0}
         .hero{padding-top:44px}
         .hero h1{font-size:clamp(42px,14.5vw,56px)}
         .exp-hero{padding-top:32px}
@@ -722,6 +757,7 @@
       <nav class="main" aria-label="Pages">
         <a href="#home" data-page="home" class="active">&lt;Home&gt;</a>
         <a href="#experience" data-page="experience">&lt;Experience&gt;</a>
+        <a href="#personal-work" data-page="personal">&lt;Personal Work&gt;</a>
       </nav>
     </header>
 
@@ -888,6 +924,60 @@
           </div>
 
         </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= PAGE: PERSONAL WORK ================= -->
+    <div class="page" id="page-personal" hidden>
+      <div class="wrap">
+        <div class="exp-hero">
+          <h2>Projects and Certifications</h2>
+        </div>
+
+        <div class="pw-section">
+          <p class="sec-label">Personal Projects</p>
+          <div class="pw-list">
+
+            <article class="pw-item">
+              <h3>PlayMatch</h3>
+              <span class="pw-status live">Live</span>
+              <p class="pw-desc">A multi-sport pickup sports app for finding courts, joining pickup games, and chatting with the group.</p>
+              <a class="pw-link" href="https://apps.apple.com/us/app/play-match/id6836152488" target="_blank" rel="noopener" aria-label="Download PlayMatch on the Apple App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>Apple App Store</a>
+            </article>
+
+            <article class="pw-item">
+              <h3>Your Feed</h3>
+              <span class="pw-status">In progress</span>
+              <p class="pw-desc">A social app with a per-user feed from real activity across games and media, starting with Steam and movies.</p>
+            </article>
+
+            <article class="pw-item">
+              <h3>Caregiver Connector</h3>
+              <span class="pw-status">In progress</span>
+              <p class="pw-desc">A coordination-only app for patients and family care circles: tasks, reminders, check-ins, and escalation.</p>
+            </article>
+
+          </div>
+        </div>
+
+        <div class="pw-section">
+          <p class="sec-label">Professional Certifications</p>
+          <div class="pw-list">
+
+            <article class="pw-item">
+              <h3><a href="https://aws.amazon.com/certification/certified-cloud-practitioner/" target="_blank" rel="noopener">AWS Certified Cloud Practitioner<span class="pw-ext" aria-hidden="true">&#8599;</span></a></h3>
+              <span class="pw-status pass">Pass</span>
+              <p class="pw-desc">AWS cloud fundamentals, core services, security, and pricing.</p>
+            </article>
+
+            <article class="pw-item">
+              <h3><a href="https://aws.amazon.com/certification/certified-solutions-architect-associate" target="_blank" rel="noopener">AWS Certified Solutions Architect - Associate (SAA-C03)<span class="pw-ext" aria-hidden="true">&#8599;</span></a></h3>
+              <span class="pw-status">In progress</span>
+              <p class="pw-desc">Designing secure, resilient, cost-optimized AWS architectures.</p>
+            </article>
+
+          </div>
         </div>
       </div>
     </div>
@@ -1111,10 +1201,11 @@
           });
         });
 
-        /* ---------- page switching (Home / Experience, top bar only) ---------- */
+        /* ---------- page switching (Home / Experience / Personal Work, top bar only) ---------- */
         var pages = {
           home: document.getElementById("page-home"),
-          experience: document.getElementById("page-experience")
+          experience: document.getElementById("page-experience"),
+          personal: document.getElementById("page-personal")
         };
         var navLinks = Array.prototype.slice.call(document.querySelectorAll("nav.main a[data-page]"));
         var chatStarted = false;
@@ -1127,7 +1218,10 @@
           });
         }
         function pageFromHash(){
-          return window.location.hash.replace("#","") === "experience" ? "experience" : "home";
+          var h = window.location.hash.replace("#","");
+          if(h === "experience") return "experience";
+          if(h === "personal-work") return "personal";
+          return "home";
         }
         var pageShownOnce = false;
         function showPage(name, pushHash){
@@ -1141,7 +1235,7 @@
           });
           document.title = "RJ Mallik";
           if(pushHash){
-            var target = name === "experience" ? "#experience" : "#home";
+            var target = name === "experience" ? "#experience" : name === "personal" ? "#personal-work" : "#home";
             if(window.location.hash !== target) history.pushState(null, "", target);
           }
           window.scrollTo(0, 0);
