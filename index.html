@@ -225,14 +225,15 @@
       .exp-hero h2{margin:0;font-size:clamp(40px,6.5vw,64px);line-height:1.02;font-weight:400;letter-spacing:-.03em}
       .exp-hero .lede{margin:14px 0 0;font-size:16px;color:var(--ink-2);max-width:560px}
       .exp-hero .hint{margin:20px 0 0;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-3)}
-      /* outside-of-work note: a different font from the sans heading
-         above it and the mono hint below it — a plain serif, with
-         nothing italic and nothing bold, per RJ's note */
-      .exp-hero .outside{
-        margin:16px 0 0;max-width:600px;
+      /* hover/click hint under the heading: the same grey serif the
+         old outside-of-work note used, with a small mouse icon */
+      .exp-hero .hover-hint{
+        margin:16px 0 0;
+        display:flex;align-items:center;gap:8px;
         font-family:"Newsreader",Georgia,"Times New Roman",serif;font-style:normal;font-weight:400;
         font-size:17.5px;line-height:1.6;color:var(--ink-2);
       }
+      .exp-hero .hover-hint svg{width:23px;height:23px;flex:none}
 
       /* ---------- horizontal timeline, 2004 -> present ----------
          One spine running left to right through every point, in order:
@@ -724,7 +725,7 @@
         .hero h1{font-size:clamp(42px,14.5vw,56px)}
         .exp-hero{padding-top:32px}
         .exp-hero h2{font-size:36px}
-        .exp-hero .outside{font-size:16.5px}
+        .exp-hero .hover-hint{font-size:16.5px}
         section{padding-top:52px}
         .chat-head{padding:11px 12px;gap:6px}
         .chat-body{padding:18px 12px 8px;gap:12px}
@@ -817,7 +818,7 @@
       <div class="wrap wrap-wide">
         <div class="exp-hero">
           <h2>What I&rsquo;ve done</h2>
-          <p class="outside">Outside of work, I enjoy playing basketball and watching all kinds of sports. I am a big media head as well, enjoying video games, TV, movies, and books.</p>
+          <p class="hover-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2.6v2.9M4.1 4.1l2 2M2.6 9h2.9M4.1 13.9l2-2"/><path d="M9 9l4.6 11.4 2.3-4.7 4.7-1.6L9 9z"/><path d="M15.9 15.7l3.6 4.7"/></svg><span>Hover your mouse and/or click</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.2 0.9v2.3M5.9 1.9l1.5 1.8M14.5 1.9L13 3.7M4.2 5.2h2.3M13.9 5.2h2.3"/><path d="M7.2 22v-5.2L3.2 13.2Q2 12 3.2 10.9Q4.3 10 5.9 11.4l2.3 2.2v-6Q8.2 5.4 10.2 5.4Q12.2 5.4 12.2 7.6v3.3Q14 8.7 15.8 10.9Q17.5 9.7 19 11.3Q20.8 10.9 20.8 13.2V18q0 2.2-1.4 4H7.2z"/><path d="M15.8 10.9v2.6M19 11.3v2.4"/></svg></p>
         </div>
 
         <div class="htimeline" id="htimeline">
